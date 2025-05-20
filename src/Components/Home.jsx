@@ -9,7 +9,7 @@ import HowItWorks from "./HowItWorks";
 
 const Home = () => {
   return (
-    <div>
+    <div className="">
       <Hero />
       <FeaturedTasks/>
       <HowItWorks/>
