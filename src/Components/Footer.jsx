@@ -1,79 +1,85 @@
 import React from "react";
-import { FaFacebookF, FaTwitter, FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { Link } from 'react-router';
+
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaXTwitter,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa6";
 
 const Footer = () => {
   return (
-    <footer className="bg-base-200 text-base-content py-10 px-5">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-        {/* Company Info */}
-        <div>
-          <h2 className="text-xl font-bold text-success">HireSpark</h2>
-          <p className="mt-2 text-sm">
-            Your trusted platform to post tasks, hire freelancers, and get jobs
-            done efficiently.
-          </p>
+    <footer className="bg-zinc-900 text-white py-16 px-6">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        {/* Logo & Text */}
+        <div className="lg:col-span-1 flex flex-col gap-4">
+          <div className="flex items-center gap-2">
+            <div>
+              <h2 className="text-2xl font-bold text-success">HireSpark</h2>
+              <p className="mt-4 text-sm text-gray-400 pb-2">
+                Your trusted platform to post tasks, hire freelancers, and get jobs
+                done efficiently.
+              </p>
+            </div>
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex gap-5 text-xl text-white mt-10">
+            <Link to="https://www.facebook.com" className="hover:text-green-400"><FaFacebookF /></Link>
+            <Link to="https://www.instagram.com/" className="hover:text-green-400"><FaInstagram /></Link>
+            <Link to="https://x.com/" className="hover:text-green-400"><FaXTwitter /></Link>
+            <Link to="https://www.linkedin.com/" className="hover:text-green-400"><FaLinkedinIn /></Link>
+            <Link to="https://www.youtube.com/" className="hover:text-green-400"><FaYoutube /></Link>
+          </div>
         </div>
 
-        {/* Quick Links */}
+        {/* Discover */}
         <div>
-          <h3 className="font-semibold text-success mb-2">Quick Links</h3>
-          <ul className="space-y-1">
-            <li>
-              <a href="/" className="link link-hover">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="/tasks" className="link link-hover">
-                Browse Tasks
-              </a>
-            </li>
-            <li>
-              <a href="/add-task" className="link link-hover">
-                Add Task
-              </a>
-            </li>
-            <li>
-              <a href="/my-posts" className="link link-hover">
-                My Posted Tasks
-              </a>
-            </li>
-          </ul>
+          <h3 className="font-semibold text-gray-400 mb-3">Discover</h3>
+          <div className="flex flex-col space-y-2 text-sm">
+            <Link to="/" className="hover:text-green-400">Home</Link>
+            <Link to="/" className="hover:text-green-400">Add Task</Link>
+            <Link to="/" className="hover:text-green-400">Browse Tasks</Link>
+            <Link to="/" className="hover:text-green-400">My Tasks</Link>
+            <Link to="/" className="hover:text-green-400">Login/Signup</Link>
+          </div>
         </div>
 
-        {/* Contact */}
+        {/* Resources */}
         <div>
-          <h3 className="font-semibold text-success mb-2">Contact Us</h3>
-          <p>
-            Email: <a className="link link-hover">support@hirespark.com</a>
-          </p>
-          <p>Phone: +880 123 456 789</p>
-          <p>Location: Dhaka, Bangladesh</p>
+          <h3 className="font-semibold text-gray-400 mb-3">Resources</h3>
+          <div className="flex flex-col space-y-2 text-sm">
+            <Link to="/" className="hover:text-green-400">Help Center</Link>
+            <Link to="/" className="hover:text-green-400">Community</Link>
+            <Link to="/" className="hover:text-green-400">Blog</Link>
+            <Link to="/" className="hover:text-green-400">Guides</Link>
+            <Link to="/" className="hover:text-green-400">Contact</Link>
+          </div>
         </div>
 
-        {/* Social Links */}
+        {/* Company */}
         <div>
-          <h3 className="font-semibold text-success mb-2">Follow Us</h3>
-          <div className="flex gap-4 mt-2 text-xl">
-            <a href="#">
-              <FaFacebookF className="hover:text-success" />
-            </a>
-            <a href="#">
-              <FaTwitter className="hover:text-success" />
-            </a>
-            <a href="#">
-              <FaLinkedinIn className="hover:text-success" />
-            </a>
-            <a href="#">
-              <FaGithub className="hover:text-success" />
-            </a>
+          <h3 className="font-semibold text-gray-400 mb-3">Company</h3>
+          <div className="flex flex-col space-y-2 text-sm">
+            <Link to="/" className="hover:text-green-400">About Us</Link>
+            <Link to="/" className="hover:text-green-400">Careers</Link>
+            <Link to="/" className="hover:text-green-400">Press</Link>
+            <Link to="/" className="hover:text-green-400">Partners</Link>
+            <Link to="/" className="hover:text-green-400">Privacy</Link>
           </div>
         </div>
       </div>
 
-      {/* Bottom Text */}
-      <div className="text-center mt-10 text-sm text-gray-500">
-        © {new Date().getFullYear()} HireSpark. All rights reserved.
+      {/* Bottom Section */}
+      <div className="max-w-7xl mx-auto border-t border-gray-700 mt-4 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 gap-2">
+        <p className="">© {new Date().getFullYear()} Freelance Task Marketplace</p>
+        <div className="flex gap-4">
+          <Link to="/" className="hover:text-green-400">Terms</Link>
+          <Link to="/" className="hover:text-green-400">Privacy</Link>
+          <Link to="/" className="hover:text-green-400">Contact</Link>
+        </div>
       </div>
     </footer>
   );
