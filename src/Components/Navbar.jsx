@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { FaSignOutAlt } from "react-icons/fa";
 import { AuthContext } from "./../Provider/AuthProvider";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -26,7 +27,7 @@ const Navbar = () => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-6">
-          <div className="flex gap-6">
+          <div className="flex gap-6 pr-6">
             <NavLink
               to="/"
               className={({ isActive }) =>
@@ -63,7 +64,8 @@ const Navbar = () => {
 
           {/* Auth Buttons */}
           {!user ? (
-            <div className="gap-3 flex">
+            <div className="gap-4 items-center flex">
+               <ThemeToggle />
               <Link
                 to="/auth/login"
                 className="btn rounded-4xl btn-md px-4 bg-green-400 hover:bg-green-500"
