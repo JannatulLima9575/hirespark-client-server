@@ -1,12 +1,40 @@
-# React + Vite
+# 💼 HireSpark - Freelance Task Marketplace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🚀 **Live Website:** [https://hirespark.web.app](https://hirespark.web.app)
+🌐 **Client GitHub Repo:** [https://github.com/your-username/hirespark-client](https://github.com/your-username/hirespark-client)
+🖥️ **Server GitHub Repo:** [https://github.com/your-username/hirespark-server](https://github.com/your-username/hirespark-server)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🔥 Key Features
 
-## Expanding the ESLint configuration
+✅ **Email & Google Authentication**
+Users can register or log in using email/password and Google account. Password validation ensures security.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+✅ **Post & Manage Tasks (CRUD)**
+Users can add, update, and delete their posted tasks. Only the logged-in user can manage their own tasks.
+
+✅ **Task Bidding System**
+Freelancers can browse tasks, view details, and bid on them. Each bid increases the opportunity count for tracking.
+
+✅ **Protected Routes**
+Pages like "Add Task", "My Posted Tasks", and "Task Details" are secured and accessible only after login.
+
+✅ **Responsive Design & Theme Toggle**
+Fully responsive for mobile, tablet, and desktop. Includes light/dark theme toggle using DaisyUI.
+
+✅ **Toast & SweetAlert Feedback**
+User actions like login, logout, post, update, or delete show real-time feedback with toast or alerts.
+
+✅ **MongoDB Backend & Vercel Deployment**
+Data is stored securely in MongoDB, and the server is hosted on Vercel. Environment variables are safely managed.
+
+---
+
+📝 Developed with:
+
+* React + React Router
+* Firebase Authentication
+* MongoDB + Express.js
+* Tailwind CSS + DaisyUI
+* Vite + Netlify + Vercel

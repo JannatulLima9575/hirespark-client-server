@@ -1,5 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import RootLayout from "../RootLayout/RootLayout";
+import AuthLayout from "../RootLayout/AuthLayout";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
 
 export const router = createBrowserRouter([
     {
@@ -30,18 +33,18 @@ export const router = createBrowserRouter([
     //   },
     // ],
   },
-  // {
-  //   path: "/auth",
-  //   Component: AuthLayout,
-  //   children: [
-  //     {
-  //       path: "/auth/login",
-  //       Component: Login,
-  //     },
-  //     {
-  //       path: "/auth/register",
-  //       Component: Register,
-  //     },
-  //   ],
-  // },
+  {
+    path: "/auth",
+    Component: AuthLayout,
+    children: [
+      {
+        path: "/auth/login",
+        Component: Login,
+      },
+      {
+        path: "/auth/register",
+        Component: Register,
+      },
+    ],
+  },
 ]);
