@@ -8,7 +8,7 @@ const RootLayout = () => {
   return (
     <div className="bg-blue-50 min-h-screen flex flex-col">
       <Navbar />
-      <div className="flex-1">
+      <div className="min-h-[80vh]">
         <Outlet />
       </div>
       <Footer />

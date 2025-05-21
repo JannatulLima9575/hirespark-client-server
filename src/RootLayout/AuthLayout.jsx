@@ -2,11 +2,11 @@ import React from 'react';
 import { Outlet } from 'react-router';
 
 const AuthLayout = () => {
-    return (
-        <header>
-            <Outlet/>
-        </header>
-    );
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-base-200">
+      <Outlet />
+    </div>
+  );
 };
 
 export default AuthLayout;
