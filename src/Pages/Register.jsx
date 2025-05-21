@@ -75,13 +75,11 @@ const Register = () => {
 
   return (
     <div className="min-h-screen flex justify-center items-center relative">
-      <div className="absolute top-4 right-4">
-        <NavLink to="/">
-          <img src={cancelIcon} alt="Close" className="w-6 h-6 hover:scale-110 duration-200" />
-        </NavLink>
-      </div>
 
       <div className="flex flex-col mx-4 md:flex-row bg-white rounded-xl shadow-lg overflow-hidden max-w-5xl w-full">
+        <NavLink to="/" className="">
+          <img src={cancelIcon} className="w-6 h-6" />
+        </NavLink>
         <div className="hidden md:flex items-center justify-center bg-white p-8">
           <img
             src={registerImage}
@@ -93,37 +91,37 @@ const Register = () => {
         <div className="w-full md:w-1/2 p-8 flex items-center justify-center">
           <div className="w-full max-w-md">
             <h2 className="text-2xl font-bold mb-6 text-blue-900 text-center">
-              রেজিস্টার করুন
+              Register
             </h2>
 
             <form onSubmit={handleRegister} className="space-y-4">
               <div>
-                <label className="block mb-1 text-sm text-gray-700">নাম</label>
-                <input name="name" type="text" placeholder="আপনার নাম" className="input input-bordered w-full" required />
+                <label className="block mb-1 text-sm text-gray-700">Name</label>
+                <input name="name" type="text" placeholder="your name" className="input input-bordered w-full" required />
               </div>
               <div>
-                <label className="block mb-1 text-sm text-gray-700">ইমেইল</label>
+                <label className="block mb-1 text-sm text-gray-700">Email</label>
                 <input name="email" type="email" placeholder="you@example.com" className="input input-bordered w-full" required />
               </div>
               <div>
-                <label className="block mb-1 text-sm text-gray-700">ফটো URL</label>
+                <label className="block mb-1 text-sm text-gray-700">Photo URL</label>
                 <input name="photo" type="text" placeholder="https://your-photo-link.com" className="input input-bordered w-full" required />
               </div>
               <div>
-                <label className="block mb-1 text-sm text-gray-700">পাসওয়ার্ড</label>
+                <label className="block mb-1 text-sm text-gray-700">Password</label>
                 <input name="password" type="password" placeholder="********" className="input input-bordered w-full" required />
               </div>
 
               {error && <p className="text-sm text-red-500">{error}</p>}
 
-              <button type="submit" className="btn bg-blue-600 text-white w-full hover:bg-blue-700">রেজিস্টার</button>
+              <button type="submit" className="btn bg-blue-600 text-white w-full hover:bg-blue-700">Register</button>
 
-              <button type="button" onClick={handleGoogleLogin} className="btn bg-red-600 text-white w-full mt-4 hover:bg-red-700">Google দিয়ে রেজিস্টার করুন</button>
+              <button type="button" onClick={handleGoogleLogin} className="btn bg-red-600 text-white w-full mt-4 hover:bg-red-700">Register with Google</button>
 
               <p className="text-center text-sm text-gray-600 mt-4">
-                একাউন্ট আছে?{" "}
+                Have an account?{" "}
                 <NavLink to="/auth/login" className="text-blue-700 hover:underline cursor-pointer">
-                  লগইন করুন
+                  Login
                 </NavLink>
               </p>
             </form>
