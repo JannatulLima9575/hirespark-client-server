@@ -1,61 +1,115 @@
-import React, { useContext } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { FaSignOutAlt } from 'react-icons/fa';
-import { AuthContext } from './../Provider/AuthProvider';
+import React, { useContext } from "react";
+import { Link, NavLink, useNavigate } from "react-router";
+import { FaSignOutAlt } from "react-icons/fa";
+import { AuthContext } from "./../Provider/AuthProvider";
 
 const Navbar = () => {
-  const { user, logOut } = useContext(AuthContext);
+  const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleLogOut = () => {
-    logOut()
+    logout()
       .then(() => {})
       .catch((error) => {
         console.error(error);
       });
   };
 
-  // ✅ Handle protected links
-  const handleProtectedClick = (path) => {
-    if (user) {
-      navigate(path);
-    } else {
-      navigate('/login');
-    }
-  };
-
   return (
     <div className="sticky top-0 z-50 bg-base-100 shadow">
       <div className="w-10/12 flex items-center justify-between py-4 mx-auto px-4">
-        {/* Brand */}
         <div className="flex-1">
-          <Link to="/" className="btn btn-ghost normal-case text-2xl">HireSpark</Link>
+          <Link to="/" className="font-bold text-2xl">
+            HireSpark
+          </Link>
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-3">
-          <Link to="/" className="btn btn-ghost btn-sm">Home</Link>
-          <button onClick={() => handleProtectedClick('/add-task')} className="btn btn-ghost btn-sm">Add Task</button>
-          <Link to="/browse-tasks" className="btn btn-ghost btn-sm">Browse Tasks</Link>
-          <button onClick={() => handleProtectedClick('/my-tasks')} className="btn btn-ghost btn-sm">My Posted Tasks</button>
+        <div className="hidden md:flex items-center gap-6">
+          <div className="flex gap-6">
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+              }
+            >
+              Home
+            </NavLink>
+            <NavLink
+              to="/add-task"
+              className={({ isActive }) =>
+                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+              }
+            >
+              Add Task
+            </NavLink>
+            <NavLink
+              to="/browse-tasks"
+              className={({ isActive }) =>
+                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+              }
+            >
+              Browse Tasks
+            </NavLink>
+            <NavLink
+              to="/my-posted-tasks"
+              className={({ isActive }) =>
+                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+              }
+            >
+              My Posted Tasks
+            </NavLink>
+          </div>
 
+          {/* Auth Buttons */}
           {!user ? (
-            <>
-              <Link to="/login" className="btn btn-outline btn-sm px-4">Login</Link>
-              <Link to="/register" className="btn btn-success btn-sm text-white px-4">Sign up</Link>
-            </>
+            <div className="gap-3 flex">
+              <Link
+                to="/auth/login"
+                className="btn rounded-4xl btn-md px-4 bg-green-400 hover:bg-green-500"
+              >
+                Login
+              </Link>
+              <Link
+                to="/auth/register"
+                className="btn rounded-4xl bg-green-400 btn-md px-4 hover:bg-green-500"
+              >
+                Sign up
+              </Link>
+            </div>
           ) : (
-            <div className="flex items-center gap-3">
-              <div className="tooltip tooltip-bottom" data-tip={user.displayName}>
-                <img
-                  src={user.photoURL}
-                  alt="user"
-                  className="w-8 h-8 rounded-full ring ring-green-400"
-                />
-              </div>
-              <button onClick={handleLogOut} className="btn btn-error btn-sm text-white">
-                <FaSignOutAlt /> Logout
-              </button>
+            <div className="dropdown dropdown-end">
+              <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
+                <div className="w-8 rounded-full ring ring-green-400">
+                  <img src={user.photoURL} alt="User Profile" />
+                </div>
+              </label>
+              <ul
+                tabIndex={0}
+                className="mt-3 z-[1] p-4 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-72"
+              >
+                <li className="flex flex-col items-center text-center p-2 border-b">
+                  <img
+                    src={user.photoURL}
+                    alt="user"
+                    className="w-14 h-14 rounded-full mb-2 ring ring-green-400"
+                  />
+                  <p className="font-semibold text-sm break-words max-w-[250px]">
+                    {user.displayName}
+                  </p>
+                  <p className="text-sm text-gray-500 break-all max-w-[250px]">
+                    {user.email}
+                  </p>
+                </li>
+                <li>
+                  <button
+                    onClick={handleLogOut}
+                    className="btn btn-error btn-sm text-white w-1/2 mx-auto mt-2"
+                  >
+                    <FaSignOutAlt /> Logout
+                  </button>
+                </li>
+              </ul>
             </div>
           )}
         </div>
@@ -63,25 +117,46 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div className="dropdown dropdown-end md:hidden">
           <label tabIndex={0} className="btn btn-ghost btn-circle">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none"
-              viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
-                d="M4 6h16M4 12h16M4 18h16" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             </svg>
           </label>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 gap-2 rounded-box w-52"
           >
-            <li><Link to="/">Home</Link></li>
-            <li><button onClick={() => handleProtectedClick('/add-task')}>Add Task</button></li>
-            <li><Link to="/browse-tasks">Browse Tasks</Link></li>
-            <li><button onClick={() => handleProtectedClick('/my-tasks')}>My Posted Tasks</button></li>
+            <li>
+              <NavLink to="/">Home</NavLink>
+            </li>
+            <li>
+              <NavLink to="/add-task">Add Task</NavLink>
+            </li>
+            <li>
+              <NavLink to="/browse-tasks">Browse Tasks</NavLink>
+            </li>
+            <li>
+              <NavLink to="/my-posted-tasks">My Posted Tasks</NavLink>
+            </li>
 
             {!user ? (
               <>
-                <li><Link to="/login">Login</Link></li>
-                <li><Link to="/register">Sign up</Link></li>
+                <li>
+                  <Link to="/auth/login">Login</Link>
+                </li>
+                <li>
+                  <Link to="/auth/register">Sign up</Link>
+                </li>
               </>
             ) : (
               <>
@@ -95,7 +170,9 @@ const Navbar = () => {
                     {user.displayName}
                   </span>
                 </li>
-                <li><button onClick={handleLogOut}>Logout</button></li>
+                <li>
+                  <button onClick={handleLogOut}>Logout</button>
+                </li>
               </>
             )}
           </ul>

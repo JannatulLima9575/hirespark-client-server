@@ -74,7 +74,7 @@ const Register = () => {
   };
 
   return (
-    <div className="bg-blue-50 min-h-screen flex justify-center items-center relative">
+    <div className="min-h-screen flex justify-center items-center relative">
       <div className="absolute top-4 right-4">
         <NavLink to="/">
           <img src={cancelIcon} alt="Close" className="w-6 h-6 hover:scale-110 duration-200" />
