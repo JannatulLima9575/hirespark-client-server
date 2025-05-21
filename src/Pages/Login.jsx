@@ -1,41 +1,32 @@
-import React, { useState } from "react";
-import loginImage from "../../src/assets/login.avif";
+import React, { useState, useContext } from "react";
+import loginImage from "../assets/hero1.png"; // ✅ ঠিক path
 import { AuthContext } from "../Provider/AuthProvider";
-import { NavLink } from "react-router-dom";
-import cancelIcon from "../../src/assets/cancel.svg";
-import { useNavigate, useLocation } from "react-router";
+import { NavLink, useNavigate, useLocation } from "react-router";
+import cancelIcon from "../assets/icons8-cancel.svg";
+import { auth } from "../Firebase/Firebase.config";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { toast } from "react-toastify";
-import sweetAlert from "sweetalert";
-import { getAuth, sendPasswordResetEmail } from "firebase/auth";
+import swal from "sweetalert";
 
 const Login = () => {
-  const { signIn, signInWithGoogle } = React.useContext(AuthContext);
+  const { signIn, signInWithGoogle } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const auth = getAuth();
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     signIn(email, password)
-      .then((result) => {
-        toast.success(
-          sweetAlert("Congratulation!", "Login successfully!", "success"),
-          {
-            position: "top-center",
-            autoClose: 2000,
-          }
-        );
+      .then(() => {
+        swal("সফল!", "আপনি সফলভাবে লগইন করেছেন!", "success");
         navigate(from, { replace: true });
       })
-      .catch((error) => {
-        toast.error(sweetAlert("Oops...", "Something went wrong!", "error"), {
-          position: "top-center",
-          autoClose: 3000,
-        });
+      .catch(() => {
+        swal("ব্যর্থ", "লগইন তথ্য সঠিক নয়!", "error");
       });
   };
 
@@ -56,12 +47,12 @@ const Login = () => {
 
   const handleGoogleSignIn = () => {
     signInWithGoogle()
-      .then((result) => {
-        toast.success("Login with Google successful!");
+      .then(() => {
+        toast.success("✅ Google দিয়ে সফলভাবে লগইন হয়েছে!");
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        toast.error(`Google sign-in error: ${error.message}`);
+        toast.error(`❌ Google sign-in error: ${error.message}`);
       });
   };
 
@@ -69,26 +60,20 @@ const Login = () => {
     <div className="bg-blue-50 min-h-screen flex justify-center items-center">
       <div className="flex flex-col mx-4 md:flex-row bg-white rounded-xl shadow-lg overflow-hidden max-w-5xl w-full">
 
+        {/* Image Side */}
         <div className="hidden md:flex items-center justify-center bg-white p-8">
-          <img
-            src={loginImage}
-            alt="Login Visual"
-            className="w-full max-w-sm object-contain"
-          />
+          <img src={loginImage} alt="Login Visual" className="w-full max-w-sm object-contain" />
         </div>
 
-
+        {/* Form Side */}
         <div className="w-full md:w-1/2 p-8 flex items-center justify-center">
           <div className="w-full max-w-md">
-            <h2 className="text-2xl font-bold mb-6 text-blue-900 text-center">
-              লগইন করুন
-            </h2>
+            <h2 className="text-2xl font-bold mb-6 text-blue-900 text-center">লগইন করুন</h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block mb-1 text-sm text-gray-700">ইমেইল</label>
                 <input
-                  name="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -100,7 +85,6 @@ const Login = () => {
               <div>
                 <label className="block mb-1 text-sm text-gray-700">পাসওয়ার্ড</label>
                 <input
-                  name="password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -109,30 +93,28 @@ const Login = () => {
                   required
                 />
               </div>
+
               <div
                 onClick={handleForgotPassword}
                 className="text-right text-sm text-blue-600 hover:underline cursor-pointer"
               >
                 পাসওয়ার্ড ভুলে গেছেন?
               </div>
-              <button
-                type="submit"
-                className="btn bg-blue-600 text-white w-full hover:bg-blue-700"
-              >
+
+              <button type="submit" className="btn bg-blue-600 text-white w-full hover:bg-blue-700">
                 লগইন
               </button>
+
               <div
                 onClick={handleGoogleSignIn}
                 className="btn bg-red-600 text-white w-full mt-4 hover:bg-red-700"
               >
                 Google দিয়ে লগইন করুন
               </div>
+
               <p className="text-center text-sm text-gray-600 mt-4">
                 নতুন ইউজার?{" "}
-                <NavLink
-                  to="/auth/register"
-                  className="text-blue-700 hover:underline cursor-pointer"
-                >
+                <NavLink to="/auth/register" className="text-blue-700 hover:underline">
                   রেজিস্টার করুন
                 </NavLink>
               </p>
@@ -140,8 +122,9 @@ const Login = () => {
           </div>
         </div>
 
+        {/* Cancel Button */}
         <div className="flex h-5 w-5 pt-3 rounded-4xl items-center md:justify-end md:ml-10 pb-5 pl-1">
-          <NavLink to="/" className="">
+          <NavLink to="/">
             <img src={cancelIcon} className="md:w-5 md:h-5" />
           </NavLink>
         </div>
