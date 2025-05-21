@@ -4,14 +4,14 @@ import Gig from "./Gig";
 import Horizons from "./Horizons";
 import OurPlatform from "./OurPlatform";
 import Community from "./Community";
-import FeaturedTasks from "./FeaturedTasks";
+// import FeaturedTasks from "./FeaturedTasks";
 import HowItWorks from "./HowItWorks";
 
 const Home = () => {
   return (
     <div className="">
       <Hero />
-      <FeaturedTasks/>
+      {/* <FeaturedTasks/> */}
       <HowItWorks/>
       <Horizons/>
       <OurPlatform/>

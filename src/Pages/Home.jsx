@@ -5,13 +5,13 @@ import Gig from '../Components/Gig';
 import Horizons from '../Components/Horizons';
 import HowItWorks from '../Components/HowItWorks';
 import OurPlatform from '../Components/OurPlatform';
-import FeaturedTasks from '../Components/FeaturedTasks';
+// import FeaturedTasks from '../Components/FeaturedTasks';
 
 const Home = () => {
     return (
         <div>
             <Hero/>
-            <FeaturedTasks/>
+            {/* <FeaturedTasks/> */}
             <Horizons/>
             <HowItWorks/>
             <OurPlatform/>

@@ -1,12 +1,13 @@
-// components/FeaturedTasks.jsx
 import React, { useEffect, useState } from "react";
-// import { Button } from "@/components/ui/Button";
+import { Link } from "react-router";
+// import { Button } from "@/components/ui/button"; // DaisyUI না হলে নিজের Button ইউজ করো
+import { Button } from "./ui/button";
 
 const FeaturedTasks = () => {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    fetch("https://your-server-api.com/tasks?limit=6&sort=deadline") // ✅ update with your actual API
+    fetch("http://localhost:3000/tasks?limit=6&sort=asc")
       .then((res) => res.json())
       .then((data) => setTasks(data));
   }, []);
@@ -32,12 +33,11 @@ const FeaturedTasks = () => {
                 <span className="font-medium">Deadline:</span>{" "}
                 {new Date(task.deadline).toLocaleDateString()}
               </p>
-              <Button
-                className="mt-2 bg-green-600 hover:bg-green-700 text-white"
-                size="sm"
-              >
-                See Details
-              </Button>
+              <Link to={`/task/${task._id}`}>
+                <Button className="mt-2 bg-green-600 hover:bg-green-700 text-white" size="sm">
+                  See Details
+                </Button>
+              </Link>
             </div>
           </div>
         ))}
