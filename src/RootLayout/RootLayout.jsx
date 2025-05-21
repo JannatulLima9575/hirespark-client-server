@@ -6,7 +6,7 @@ import Home from './../Components/Home';
 
 const RootLayout = () => {
   return (
-    <div className="bg-blue-50 min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
       <div className="min-h-[80vh]">
         <Outlet />
