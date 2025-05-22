@@ -31,7 +31,7 @@ const Navbar = () => {
             <NavLink
               to="/"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+                `btn-sm ${isActive ? "text-green-600" : ""}`
               }
             >
               Home
@@ -39,7 +39,7 @@ const Navbar = () => {
             <NavLink
               to="/add-task"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+                `btn-sm ${isActive ? "text-green-600" : ""}`
               }
             >
               Add Task
@@ -47,7 +47,7 @@ const Navbar = () => {
             <NavLink
               to="/browse-tasks"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+                `btn-sm ${isActive ? "text-green-600" : ""}`
               }
             >
               Browse Tasks
@@ -55,7 +55,7 @@ const Navbar = () => {
             <NavLink
               to="/my-posted-tasks"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600 underline" : ""}`
+                `btn-sm ${isActive ? "text-green-600" : ""}`
               }
             >
               My Posted Tasks
@@ -80,6 +80,7 @@ const Navbar = () => {
               </Link>
             </div>
           ) : (
+            
             <div className="dropdown dropdown-end">
               <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                 <div className="w-8 rounded-full ring ring-green-400">
@@ -94,7 +95,7 @@ const Navbar = () => {
                   <img
                     src={user.photoURL}
                     alt="user"
-                    className="w-14 h-14 rounded-full mb-2 ring ring-green-400"
+                    className="w-12 h-12 px-1 rounded-full object-cover mb-2 ring ring-green-400"
                   />
                   <p className="font-semibold text-sm break-words max-w-[250px]">
                     {user.displayName}

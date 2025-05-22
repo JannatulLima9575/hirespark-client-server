@@ -26,7 +26,7 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <AddTask />
-          </PrivateRoute>
+          </PrivateRoute>  
         ),
       },
       {

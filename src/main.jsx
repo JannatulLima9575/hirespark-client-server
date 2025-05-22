@@ -7,6 +7,7 @@ import { router } from './Router/Router';
 import AuthProvider from './Provider/AuthProvider';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/ReactToastify.css';
+import { Toaster } from 'react-hot-toast';
 
 
 createRoot(document.getElementById('root')).render(
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')).render(
     <AuthProvider>
       <RouterProvider router={router} />
       <ToastContainer position="top-center" autoClose={2000} />
+      <Toaster />
     </AuthProvider>
   </StrictMode>
 );
