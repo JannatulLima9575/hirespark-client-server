@@ -41,7 +41,7 @@ const MyPostedTasks = () => {
   };
 
   return (
-    <section className="p-6 md:p-10 min-h-screen bg-base-100 text-gray-800 dark:text-white">
+    <section className="max-w-7xl mx-auto p-6 md:p-10 min-h-screen bg-base-100 text-gray-800 dark:text-white">
       <h2 className="text-3xl font-bold mb-6 text-center">📌 My Posted Tasks</h2>
 
       <div className="overflow-x-auto">

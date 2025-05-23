@@ -1,8 +1,9 @@
 import React, { useContext } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
-import { FaSignOutAlt } from "react-icons/fa";
-import { AuthContext } from "./../Provider/AuthProvider";
+import { AuthContext } from "../Provider/AuthProvider";
 import ThemeToggle from "./ThemeToggle";
+import { FaSignOutAlt } from "react-icons/fa";
+
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -31,7 +32,7 @@ const Navbar = () => {
             <NavLink
               to="/"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600" : ""}`
+                `btn-sm ${isActive ? "text-green-600 font-bold" : ""}`
               }
             >
               Home
@@ -39,7 +40,7 @@ const Navbar = () => {
             <NavLink
               to="/add-task"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600" : ""}`
+                `btn-sm ${isActive ? "text-green-600 font-bold" : ""}`
               }
             >
               Add Task
@@ -47,7 +48,7 @@ const Navbar = () => {
             <NavLink
               to="/browse-tasks"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600" : ""}`
+                `btn-sm ${isActive ? "text-green-600 font-bold" : ""}`
               }
             >
               Browse Tasks
@@ -55,17 +56,16 @@ const Navbar = () => {
             <NavLink
               to="/my-posted-tasks"
               className={({ isActive }) =>
-                `btn-sm ${isActive ? "text-green-600" : ""}`
+                `btn-sm ${isActive ? "text-green-600 font-bold" : ""}`
               }
             >
               My Posted Tasks
             </NavLink>
           </div>
 
-          {/* Auth Buttons */}
           {!user ? (
             <div className="gap-4 items-center flex">
-               <ThemeToggle />
+              <ThemeToggle />
               <Link
                 to="/auth/login"
                 className="btn rounded-4xl btn-md px-4 bg-green-400 hover:bg-green-500"
@@ -80,9 +80,9 @@ const Navbar = () => {
               </Link>
             </div>
           ) : (
-            
             <div className="dropdown dropdown-end">
-              <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
+            <ThemeToggle />
+              <label tabIndex={0} className="btn ml-2 btn-ghost btn-circle avatar">
                 <div className="w-8 rounded-full ring ring-green-400">
                   <img src={user.photoURL} alt="User Profile" />
                 </div>
@@ -91,6 +91,8 @@ const Navbar = () => {
                 tabIndex={0}
                 className="mt-3 z-[1] p-4 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-72"
               >
+
+                {/* User info */}
                 <li className="flex flex-col items-center text-center p-2 border-b">
                   <img
                     src={user.photoURL}
@@ -104,6 +106,8 @@ const Navbar = () => {
                     {user.email}
                   </p>
                 </li>
+
+                {/* Logout button */}
                 <li>
                   <button
                     onClick={handleLogOut}
@@ -139,6 +143,9 @@ const Navbar = () => {
             tabIndex={0}
             className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 gap-2 rounded-box w-52"
           >
+            <li className="w-1/2 mx-auto">
+              <ThemeToggle />
+            </li>
             <li>
               <NavLink to="/">Home</NavLink>
             </li>

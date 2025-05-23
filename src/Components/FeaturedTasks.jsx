@@ -14,6 +14,8 @@ const FeaturedTasks = () => {
 
   return (
     <section className="px-4 min-h-[60vh] md:px-10 py-12 bg-gray-50 dark:bg-base-200">
+      <div className="max-w-7xl mx-auto">
+
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800 dark:text-white">
         🧩 Featured Tasks
       </h2>
@@ -49,6 +51,7 @@ const FeaturedTasks = () => {
           </div>
         ))}
       </div>
+    </div>
     </section>
   );
 };

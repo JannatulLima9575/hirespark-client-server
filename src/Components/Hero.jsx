@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router";
 import { Typewriter } from "react-simple-typewriter";
 import { Carousel } from "react-responsive-carousel";
-import "react-responsive-carousel/lib/styles/carousel.min.css"; // ✅ Required carousel styles
+import "react-responsive-carousel/lib/styles/carousel.min.css";
 
 const Hero = () => {
   return (
@@ -53,7 +53,7 @@ const Hero = () => {
 
         {/* Right - Text Section */}
         <div className="w-full md:w-1/2 text-center md:text-left">
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white">
             Connect with skilled{" "}
             <span className="text-green-600">
               <Typewriter
@@ -69,7 +69,7 @@ const Hero = () => {
             and get your tasks done{" "}
             <span className="text-green-600">seamlessly</span>.
           </h1>
-          <p className="text-gray-600 mt-4 mb-6">
+          <p className="text-gray-600 mt-4 mb-6 dark:text-white">
             Discover your ideal task community to post tasks, bid on projects,
             and collaborate with talented freelancers.
           </p>

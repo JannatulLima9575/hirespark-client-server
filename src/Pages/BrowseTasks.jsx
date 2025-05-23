@@ -12,7 +12,7 @@ const BrowseTasks = () => {
   }, []);
 
   return (
-    <section className="min-h-screen px-4 md:px-10 py-10 bg-base-100 text-gray-800 dark:text-white">
+    <section className="min-h-screen px-4 max-w-7xl mx-auto md:px-10 py-10 bg-base-100 text-gray-800 dark:text-white">
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-8">
         🗂️ Browse All Tasks
       </h2>

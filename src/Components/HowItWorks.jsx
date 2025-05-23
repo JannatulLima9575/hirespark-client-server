@@ -21,7 +21,7 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className="px-4 md:px-10 py-16 bg-white">
+    <section className="max-w-7xl mx-auto px-4 md:px-10 py-16 bg-white">
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
         How It Works
       </h2>
