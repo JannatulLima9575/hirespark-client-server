@@ -8,7 +8,7 @@ const Hero = () => {
   return (
     <section className="min-h-[70vh] py-14 px-4 md:px-8 lg:px-16 bg-base-100">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:mt-20 items-center gap-12">
-        {/* Left - Auto Slider */}
+        {/* Left */}
         <div className="w-full md:w-1/2">
           <Carousel
             autoPlay
@@ -52,7 +52,7 @@ const Hero = () => {
 
         {/* Right - Text Section */}
         <div className="w-full md:w-1/2 text-center md:text-left">
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white-600">
             Connect with skilled{" "}
             <span className="text-green-600 dark:text-green-400">
               <Typewriter
@@ -68,7 +68,7 @@ const Hero = () => {
             and get your tasks done{" "}
             <span className="text-green-600 dark:text-green-400">seamlessly</span>.
           </h1>
-          <p className="text-gray-600 mt-4 mb-6 dark:text-gray-300">
+          <p className="text-gray-600 mt-4 mb-6 dark:text-gray-200">
             Discover your ideal task community to post tasks, bid on projects,
             and collaborate with talented freelancers.
           </p>

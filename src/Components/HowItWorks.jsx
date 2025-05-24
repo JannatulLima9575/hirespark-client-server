@@ -10,7 +10,7 @@ const HowItWorks = () => {
 
       <div className="grid md:grid-cols-3 gap-8 text-center">
         {/* box 1 */}
-        <div className="border border-gray-500 rounded-xl p-6 hover:shadow-lg transition">
+        <div className="border border-gray-200 rounded-xl p-6 hover:shadow-xl hover:scale-105 hover:border-green-500 transition-all duration-300 ease-in-out cursor-pointer">
           <div className="flex justify-center mb-4 text-green-600">
             <FileText size={32} />
           </div>
@@ -21,7 +21,7 @@ const HowItWorks = () => {
         </div>
 
         {/* box 2 */}
-        <div className="border border-gray-500 rounded-xl p-6 hover:shadow-lg transition">
+        <div className="border border-gray-200 rounded-xl p-6 hover:shadow-xl hover:scale-105 hover:border-green-500 transition-all duration-300 ease-in-out cursor-pointer">
           <div className="flex justify-center mb-4 text-green-600">
             <Send size={32} />
           </div>
@@ -32,7 +32,7 @@ const HowItWorks = () => {
         </div>
 
         {/* box 3 */}
-        <div className="border border-gray-500 rounded-xl p-6 hover:shadow-lg transition">
+        <div className="border border-gray-200 rounded-xl p-6 hover:shadow-xl hover:scale-105 hover:border-green-500 transition-all duration-300 ease-in-out cursor-pointer">
           <div className="flex justify-center mb-4 text-green-600">
             <Briefcase size={32} />
           </div>

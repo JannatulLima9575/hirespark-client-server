@@ -26,7 +26,7 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Desktop Menu */}
+        {/* Desktop */}
         <div className="hidden md:flex items-center gap-6">
           <div className="flex gap-6 pr-6">
             <NavLink
@@ -121,7 +121,7 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile */}
         <div className="dropdown dropdown-end md:hidden">
           <label tabIndex={0} className="btn btn-ghost btn-circle">
             <svg

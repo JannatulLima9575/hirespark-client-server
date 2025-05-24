@@ -24,7 +24,7 @@ const FeaturedTasks = () => {
         {tasks.map((task) => (
           <div
             key={task._id}
-            className="bg-white dark:bg-neutral rounded-xl p-6 shadow hover:shadow-xl transition-all"
+            className="bg-white dark:bg-neutral rounded-xl p-6 border border-gray-200 rounded-xl p-6 hover:shadow-xl  hover:border-green-500 cursor-pointer"
           >
             <h3 className="text-xl font-semibold mb-2 text-green-600 dark:text-green-400">
               {task.title}
