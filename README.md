@@ -1,8 +1,6 @@
 # 💼 HireSpark - Freelance Task Marketplace
 
-🚀 **Live Website:** [https://hirespark.web.app](https://hirespark.web.app)
-🌐 **Client GitHub Repo:** [https://github.com/your-username/hirespark-client](https://github.com/your-username/hirespark-client)
-🖥️ **Server GitHub Repo:** [https://github.com/your-username/hirespark-server](https://github.com/your-username/hirespark-server)
+🚀 **Live Website:** [https://hirespark-server-app.web.app/)
 
 ---
 
@@ -28,6 +26,27 @@ User actions like login, logout, post, update, or delete show real-time feedback
 
 ✅ **MongoDB Backend & Vercel Deployment**
 Data is stored securely in MongoDB, and the server is hosted on Vercel. Environment variables are safely managed.
+
+---
+
+## 📦 Technologies & NPM Packages Used
+
+- **React** – Frontend UI Framework
+- **React Router** – Client-side Routing
+- **Firebase** – Authentication & Hosting
+- **Firebase Hooks** – For easier auth state handling
+- **Axios** – For API communication
+- **Express** – Backend server framework
+- **Cors** – Enable cross-origin requests
+- **Dotenv** – Manage environment variables securely
+- **MongoDB** – NoSQL Database
+- **Tailwind CSS** – Utility-first CSS framework
+- **DaisyUI** – Component Library for Tailwind
+- **SweetAlert2** – Alert modals for success/error messages
+- **React Toastify** – Non-blocking Toast Notifications
+- **React Icons** – Icon Library
+- **React Awesome Reveal / Lottie / Typewriter** – (Only one used for animation effect)
+- **Date-fns or Moment.js** – (If used for deadline sorting)
 
 ---
 
