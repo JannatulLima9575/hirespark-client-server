@@ -28,7 +28,7 @@ const AddTask = () => {
     };
 
     try {
-      const res = await fetch("http://localhost:3000/tasks", {
+      const res = await fetch("https://hirespark-server-side.vercel.app/tasks", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -45,7 +45,7 @@ const AddTask = () => {
         toast.error("Something went wrong!");
       }
     } catch (error) {
-      toast.error("❌ Failed to add task.");
+      toast.error("❌ Failed to add task.")
       console.error(error);
     } finally {
       setLoading(false);

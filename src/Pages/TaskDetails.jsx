@@ -14,14 +14,14 @@ const TaskDetails = () => {
 
   // ✅ Fetch Task Info
   useEffect(() => {
-    fetch(`http://localhost:3000/tasks/${id}`)
+    fetch(`https://hirespark-server-side.vercel.app/tasks/${id}`)
       .then((res) => res.json())
       .then((data) => setTask(data));
   }, [id]);
 
   // ✅ Fetch Bid Count for this task
   useEffect(() => {
-    fetch(`http://localhost:3000/bids/${id}`)
+    fetch(`https://hirespark-server-side.vercel.app/bids/${id}`)
       .then((res) => res.json())
       .then((data) => setBidsCount(data.length));
   }, [id]);
@@ -40,7 +40,7 @@ const TaskDetails = () => {
       message: data.message,
     };
 
-    const res = await fetch("http://localhost:3000/bids", {
+    const res = await fetch("https://hirespark-server-side.vercel.app/bids", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(bidData),

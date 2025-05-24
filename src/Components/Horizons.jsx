@@ -17,7 +17,7 @@ const Horizons = () => {
               Post a Task
             </button>
           </Link>
-          <Link to="/tasks">
+          <Link to="/browse-tasks">
             <button className="btn btn-outline btn-success px-6">
               Browse Tasks
             </button>

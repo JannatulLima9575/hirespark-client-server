@@ -11,7 +11,7 @@ const UpdateTask = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:3000/tasks/${id}`)
+    fetch(`https://hirespark-server-side.vercel.app/tasks/${id}`)
       .then((res) => res.json())
       .then((data) => setTask(data));
   }, [id]);
@@ -28,7 +28,7 @@ const UpdateTask = () => {
       budget: form.budget.value,
     };
 
-    fetch(`http://localhost:3000/tasks/${id}`, {
+    fetch(`https://hirespark-server-side.vercel.app/tasks/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

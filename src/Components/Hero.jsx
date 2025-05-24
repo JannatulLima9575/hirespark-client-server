@@ -6,9 +6,8 @@ import "react-responsive-carousel/lib/styles/carousel.min.css";
 
 const Hero = () => {
   return (
-    <section className="min-h-[70vh] py-14 px-4 md:px-8 lg:px-16">
+    <section className="min-h-[70vh] py-14 px-4 md:px-8 lg:px-16 bg-base-100">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:mt-20 items-center gap-12">
-        
         {/* Left - Auto Slider */}
         <div className="w-full md:w-1/2">
           <Carousel
@@ -55,7 +54,7 @@ const Hero = () => {
         <div className="w-full md:w-1/2 text-center md:text-left">
           <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white">
             Connect with skilled{" "}
-            <span className="text-green-600">
+            <span className="text-green-600 dark:text-green-400">
               <Typewriter
                 words={["freelancers", "developers", "designers", "editors"]}
                 loop={0}
@@ -67,27 +66,27 @@ const Hero = () => {
               />
             </span>{" "}
             and get your tasks done{" "}
-            <span className="text-green-600">seamlessly</span>.
+            <span className="text-green-600 dark:text-green-400">seamlessly</span>.
           </h1>
-          <p className="text-gray-600 mt-4 mb-6 dark:text-white">
+          <p className="text-gray-600 mt-4 mb-6 dark:text-gray-300">
             Discover your ideal task community to post tasks, bid on projects,
             and collaborate with talented freelancers.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
             <div className="flex gap-2 justify-center items-center flex-wrap">
-  <Link
-    to="/browse-tasks"
-    className="btn btn-success rounded-4xl px-3 py-2 text-[14px] md:px-6 md:py-2 md:text-sm"
-  >
-    Browse Tasks
-  </Link>
-  <Link
-    to="/auth/login"
-    className="btn btn-outline btn-success rounded-4xl px-3 py-2 text-[14px] md:px-6 md:py-2 md:text-sm"
-  >
-    Sign Up
-  </Link>
-</div>
+              <Link
+                to="/browse-tasks"
+                className="btn btn-success rounded-4xl px-3 py-2 text-[14px] md:px-6 md:py-2 md:text-sm"
+              >
+                Browse Tasks
+              </Link>
+              <Link
+                to="/auth/login"
+                className="btn btn-outline btn-success rounded-4xl px-3 py-2 text-[14px] md:px-6 md:py-2 md:text-sm"
+              >
+                Sign Up
+              </Link>
+            </div>
           </div>
         </div>
       </div>

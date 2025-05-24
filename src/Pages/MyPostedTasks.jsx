@@ -8,12 +8,12 @@ const MyPostedTasks = () => {
   const [myTasks, setMyTasks] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/my-tasks?email=${user?.email}`)
+    fetch(`https://hirespark-server-side.vercel.app/my-tasks?email=${user?.email}`)
       .then((res) => res.json())
       .then((data) => setMyTasks(data));
   }, [user?.email]);
 
-  // ✅ DELETE handler
+  // DELETE handler
   const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -25,7 +25,7 @@ const MyPostedTasks = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/tasks/${id}`, {
+        fetch(`https://hirespark-server-side.vercel.app/tasks/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

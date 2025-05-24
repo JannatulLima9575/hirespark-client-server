@@ -5,8 +5,8 @@ const FeaturedTasks = () => {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    // ✅ Update URL to match your backend
-    fetch("http://localhost:3000/tasks")
+    // URL to backend
+    fetch("https://hirespark-server-side.vercel.app/tasks")
       .then((res) => res.json())
       .then((data) => setTasks(data))
       .catch((err) => console.error("Failed to fetch tasks", err));

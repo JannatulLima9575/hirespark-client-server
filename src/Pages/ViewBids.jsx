@@ -6,7 +6,7 @@ const ViewBids = () => {
   const [bids, setBids] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/bids/${taskId}`)
+    fetch(`https://hirespark-server-side.vercel.app/bids/${taskId}`)
       .then((res) => res.json())
       .then((data) => setBids(data));
   }, [taskId]);
