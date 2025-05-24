@@ -30,7 +30,7 @@ const BrowseTasks = () => {
             <p className="mb-1 text-sm">Budget: ${task.budget}</p>
             <p className="mb-2 text-sm">Deadline: {task.deadline}</p>
 
-            <Link to={`/task-details/${task._id}`}>
+            <Link to={`/task/${task._id}`}>
               <button className="btn btn-info btn-sm">See Details</button>
             </Link>
           </div>

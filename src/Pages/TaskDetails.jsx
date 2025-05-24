@@ -2,6 +2,8 @@ import React, { useEffect, useState, useContext } from "react";
 import { useParams } from "react-router";
 import { useForm} from "react-hook-form";
 import { AuthContext } from "../Provider/AuthProvider";
+import { toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 
 const TaskDetails = () => {
@@ -12,21 +14,21 @@ const TaskDetails = () => {
 
   const { register, handleSubmit, reset } = useForm();
 
-  // ✅ Fetch Task Info
+  // Fetch Task Info
   useEffect(() => {
     fetch(`https://hirespark-server-side.vercel.app/tasks/${id}`)
       .then((res) => res.json())
       .then((data) => setTask(data));
   }, [id]);
 
-  // ✅ Fetch Bid Count for this task
+  // Fetch Bid Count for this task
   useEffect(() => {
     fetch(`https://hirespark-server-side.vercel.app/bids/${id}`)
       .then((res) => res.json())
       .then((data) => setBidsCount(data.length));
   }, [id]);
 
-  // ✅ Handle Form Submission (Bid)
+  // Handle Form Submission (Bid)
   const handleBid = async (data) => {
     if (!user) {
       return toast.error("Please login to place a bid!");
@@ -48,7 +50,7 @@ const TaskDetails = () => {
 
     if (res.ok) {
       toast.success("✅ Bid submitted successfully!");
-      setBidsCount((prev) => prev + 1); // local update
+      setBidsCount((prev) => prev + 1);
       reset();
     } else {
       toast.error("❌ Failed to submit bid");
@@ -61,7 +63,7 @@ const TaskDetails = () => {
     <div className="p-6 md:p-10 bg-base-100 text-gray-800 dark:text-white min-h-screen">
       <div className="max-w-2xl mx-auto bg-white dark:bg-slate-800 shadow-md rounded-xl p-6">
 
-        {/* ✅ Bid Count Message */}
+        {/* Bid Count Message */}
         <h4 className="text-xl font-semibold text-green-600 mb-4">
           You bid for {bidsCount} {bidsCount === 1 ? "opportunity" : "opportunities"}.
         </h4>
@@ -77,7 +79,7 @@ const TaskDetails = () => {
           <p><strong>📧 Email:</strong> {task.userEmail}</p>
         </div>
 
-        {/* ✅ Bid Form */}
+        {/* Bid Form */}
         <form onSubmit={handleSubmit(handleBid)} className="space-y-3 mt-6">
           <input
             {...register("price", { required: true })}

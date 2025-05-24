@@ -5,28 +5,26 @@ import BrowseTasks from "../Pages/BrowseTasks";
 import MyPostedTasks from "../Pages/MyPostedTasks";
 import TaskDetails from "../Pages/TaskDetails";
 import UpdateTask from "../Pages/UpdateTask";
-import RootLayout from './../RootLayout/RootLayout';
-import AuthLayout from './../RootLayout/AuthLayout';
-import Login from './../Pages/Login';
-import Register from './../Pages/Register';
+import RootLayout from "./../RootLayout/RootLayout";
+import AuthLayout from "./../RootLayout/AuthLayout";
+import Login from "./../Pages/Login";
+import Register from "./../Pages/Register";
 import NotFound from "../Pages/NotFound";
-import PrivateRoute from './PrivateRoute';
-
+import PrivateRoute from "./PrivateRoute";
+import ViewBids from "../Pages/ViewBids";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
     children: [
-      { path: "/",
-        Component: Home,
-      },
+      { path: "/", Component: Home },
       {
         path: "/add-task",
         element: (
           <PrivateRoute>
             <AddTask />
-          </PrivateRoute>  
+          </PrivateRoute>
         ),
       },
       {
@@ -50,6 +48,14 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: "/task/:id/bids",
+        element: (
+          <PrivateRoute>
+            <ViewBids />
+          </PrivateRoute>
+        ),
+      },
+      {
         path: "/update-task/:id",
         element: (
           <PrivateRoute>
@@ -63,12 +69,8 @@ export const router = createBrowserRouter([
     path: "/auth",
     Component: AuthLayout,
     children: [
-      { path: "/auth/login",
-        Component: Login,
-      },
-      { path: "/auth/register",
-        Component: Register,
-      },
+      { path: "/auth/login", Component: Login },
+      { path: "/auth/register", Component: Register },
     ],
   },
   {

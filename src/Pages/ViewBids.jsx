@@ -2,14 +2,14 @@ import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 
 const ViewBids = () => {
-  const { taskId } = useParams();
+  const { id } = useParams();
   const [bids, setBids] = useState([]);
 
-  useEffect(() => {
-    fetch(`https://hirespark-server-side.vercel.app/bids/${taskId}`)
-      .then((res) => res.json())
-      .then((data) => setBids(data));
-  }, [taskId]);
+useEffect(() => {
+  fetch(`https://hirespark-server-side.vercel.app/bids/${id}`)
+    .then((res) => res.json())
+    .then((data) => setBids(data));
+}, [id]);
 
   return (
     <div className="max-w-3xl mx-auto mt-8 space-y-4">

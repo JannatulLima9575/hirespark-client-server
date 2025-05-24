@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
-import Swal from "sweetalert";
+import Swal from 'sweetalert2';
 
 
 const UpdateTask = () => {

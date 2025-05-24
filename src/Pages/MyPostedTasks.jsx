@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import { Link } from "react-router";
-import Swal from "sweetalert";
+import Swal from 'sweetalert2';
 
 const MyPostedTasks = () => {
   const { user } = useContext(AuthContext);
@@ -41,28 +41,30 @@ const MyPostedTasks = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto p-6 md:p-10 min-h-screen bg-base-100 text-gray-800 dark:text-white">
-      <h2 className="text-3xl font-bold mb-6 text-center">📌 My Posted Tasks</h2>
+    <section className="max-w-7xl mx-auto px-4 py-6 md:px-10 min-h-screen bg-base-100 text-gray-800 dark:text-white">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">
+        📌 My Posted Tasks
+      </h2>
 
       <div className="overflow-x-auto">
-        <table className="table table-zebra w-full text-sm">
+        <table className="table table-zebra w-full text-xs md:text-sm">
           <thead>
-            <tr className="bg-base-200">
-              <th>Title</th>
-              <th>Category</th>
-              <th>Budget</th>
-              <th>Deadline</th>
-              <th>Actions</th>
+            <tr className="bg-base-200 text-left">
+              <th className="p-2">Title</th>
+              <th className="p-2">Category</th>
+              <th className="p-2">Budget</th>
+              <th className="p-2">Deadline</th>
+              <th className="p-2">Actions</th>
             </tr>
           </thead>
           <tbody>
             {myTasks.map((task) => (
               <tr key={task._id}>
-                <td>{task.title}</td>
-                <td>{task.category}</td>
-                <td>${task.budget}</td>
-                <td>{task.deadline}</td>
-                <td className="space-x-2">
+                <td className="p-2">{task.title}</td>
+                <td className="p-2">{task.category}</td>
+                <td className="p-2">${task.budget}</td>
+                <td className="p-2">{task.deadline}</td>
+                <td className="p-2 flex flex-wrap gap-2">
                   <Link to={`/update-task/${task._id}`}>
                     <button className="btn btn-sm btn-info">Update</button>
                   </Link>
