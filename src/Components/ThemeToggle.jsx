@@ -1,25 +1,48 @@
-import React, { useEffect, useState } from "react";
+import localforage from 'localforage';
+import { Moon, Sun } from 'lucide-react'; // optional icons
+import { useEffect, useState } from 'react';
 
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "light";
-  });
+  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+    const loadTheme = async () => {
+      const savedTheme = await localforage.getItem('theme');
+      const finalTheme = savedTheme || 'light';
 
-  const toggleTheme = () => {
-    setTheme(prev => (prev === "light" ? "dark" : "light"));
+      // Apply theme class
+      document.documentElement.classList.remove('light', 'dark');
+      document.documentElement.classList.add(finalTheme);
+
+      setDarkMode(finalTheme);
+    };
+
+    loadTheme();
+  }, []);
+
+  const toggleTheme = async () => {
+    console.log('tesjhfjksdhfdksfjsdkl');
+    const newTheme = darkMode === 'dark' ? 'light' : 'dark';
+
+    // Update DOM
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(newTheme);
+
+    setDarkMode(newTheme);
+    await localforage.setItem('theme', newTheme);
   };
 
   return (
     <button
       onClick={toggleTheme}
-      className="btn btn-sm bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-white rounded-2xl"
+      className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:scale-105 transition"
+      title={`Switch to ${darkMode ? 'Light' : 'Dark'} mode`}
     >
-      {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+      {darkMode ? (
+        <Sun className="text-yellow-300 w-6 h-6" />
+      ) : (
+        <Moon className="text-gray-800 w-6 h-6" />
+      )}
     </button>
   );
 };

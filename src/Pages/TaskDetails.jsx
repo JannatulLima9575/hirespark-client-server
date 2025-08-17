@@ -60,7 +60,7 @@ const TaskDetails = () => {
   if (!task) return <div className="p-10">Loading...</div>;
 
   return (
-    <div className="p-6 md:p-10 bg-base-100 text-gray-800 dark:text-white min-h-screen">
+    <div className="p-6 md:p-10 bg-base-100 dark:bg-black text-gray-800 dark:text-white min-h-screen">
       <div className="max-w-2xl mx-auto bg-white dark:bg-slate-800 shadow-md rounded-xl p-6">
 
         {/* Bid Count Message */}
@@ -85,13 +85,13 @@ const TaskDetails = () => {
             {...register("price", { required: true })}
             type="number"
             placeholder="Your bid price"
-            className="input input-bordered w-full"
+            className="input input-bordered w-full dark:bg-black"
           />
 
           <textarea
             {...register("message")}
             placeholder="Why are you suitable?"
-            className="textarea textarea-bordered w-full"
+            className="textarea textarea-bordered w-full dark:bg-black"
           ></textarea>
 
           <button type="submit" className="btn btn-success">

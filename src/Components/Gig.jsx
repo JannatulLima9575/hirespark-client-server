@@ -19,7 +19,7 @@ const Gig = () => {
         <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-5">
           
           {/* Card 1 - Web Development */}
-          <div className="bg-white dark:bg-gray-800 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
+          <div className="bg-white dark:bg-gray-800 md:p-1 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
             <img
               src="https://i.ibb.co/bM1ZSWMC/image.png"
               alt="Web Development"
@@ -35,7 +35,7 @@ const Gig = () => {
           </div>
 
           {/* Card 2 - Design */}
-          <div className="bg-white dark:bg-gray-800 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
+          <div className="bg-white dark:bg-gray-800 md:p-1 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
             <img
               src="https://i.ibb.co/jvHK6KvT/image.png"
               alt="Design"
@@ -51,7 +51,7 @@ const Gig = () => {
           </div>
 
           {/* Card 3 - Writing */}
-          <div className="bg-white dark:bg-gray-800 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
+          <div className="bg-white dark:bg-gray-800 md:p-1 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
             <img
               src="https://i.ibb.co/MDCFFNxV/image.png"
               alt="Writing"
@@ -67,7 +67,7 @@ const Gig = () => {
           </div>
 
           {/* Card 4 - Marketing */}
-          <div className="bg-white dark:bg-gray-800 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
+          <div className="bg-white dark:bg-gray-800 md:p-1 overflow-hidden backdrop-blur active:backdrop-blur-sm cursor-pointer">
             <img
               src="https://i.ibb.co/GfW5bPTg/image.png"
               alt="Marketing"

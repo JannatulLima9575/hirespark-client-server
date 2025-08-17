@@ -6,9 +6,9 @@ import "react-responsive-carousel/lib/styles/carousel.min.css";
 
 const Hero = () => {
   return (
-    <section className="min-h-[70vh] py-14 px-4 md:px-8 lg:px-16 bg-base-100">
+    <section className="min-h-[70vh] py-14 px-4 md:px-8 lg:px-16 bg-base-100 dark:bg-gray-900 transition-colors duration-300">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:mt-20 items-center gap-12">
-        {/* Left */}
+        {/* Left - Carousel */}
         <div className="w-full md:w-1/2">
           <Carousel
             autoPlay
@@ -19,40 +19,26 @@ const Hero = () => {
             showIndicators={false}
             className="rounded-xl shadow-md"
           >
-            <div>
-              <img
-                src="https://i.ibb.co/F4dnyFf2/image.png"
-                alt="freelancer1"
-                className="h-80 object-cover rounded-xl"
-              />
-            </div>
-            <div>
-              <img
-                src="https://i.ibb.co/rRKxG78C/image.png"
-                alt="freelancer2"
-                className="h-80 object-cover rounded-xl"
-              />
-            </div>
-            <div>
-              <img
-                src="https://i.ibb.co/hxsfFbLV/image.png"
-                alt="freelancer3"
-                className="h-80 object-cover rounded-xl"
-              />
-            </div>
-            <div>
-              <img
-                src="https://i.ibb.co/SXKdF2NB/image.png"
-                alt="freelancer4"
-                className="h-80 object-cover rounded-xl"
-              />
-            </div>
+            {[
+              "https://i.ibb.co/F4dnyFf2/image.png",
+              "https://i.ibb.co/rRKxG78C/image.png",
+              "https://i.ibb.co/hxsfFbLV/image.png",
+              "https://i.ibb.co/SXKdF2NB/image.png",
+            ].map((src, idx) => (
+              <div key={idx}>
+                <img
+                  src={src}
+                  alt={`freelancer${idx + 1}`}
+                  className="h-80 object-cover rounded-xl"
+                />
+              </div>
+            ))}
           </Carousel>
         </div>
 
         {/* Right - Text Section */}
         <div className="w-full md:w-1/2 text-center md:text-left">
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white-600">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white transition-colors duration-300">
             Connect with skilled{" "}
             <span className="text-green-600 dark:text-green-400">
               <Typewriter
@@ -68,10 +54,12 @@ const Hero = () => {
             and get your tasks done{" "}
             <span className="text-green-600 dark:text-green-400">seamlessly</span>.
           </h1>
-          <p className="text-gray-600 mt-4 mb-6 dark:text-gray-200">
+
+          <p className="text-gray-600 dark:text-gray-300 mt-4 mb-6 transition-colors duration-300">
             Discover your ideal task community to post tasks, bid on projects,
             and collaborate with talented freelancers.
           </p>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
             <div className="flex gap-2 justify-center items-center flex-wrap">
               <Link

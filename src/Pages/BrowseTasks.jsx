@@ -12,7 +12,8 @@ const BrowseTasks = () => {
   }, []);
 
   return (
-    <section className="min-h-screen px-4 max-w-7xl mx-auto md:px-10 py-10 bg-base-100 text-gray-800 dark:text-white">
+    <section className="min-h-screen px-4 md:px-10 py-10 bg-base-100 dark:bg-gray-900 text-gray-800 dark:text-white">
+      <div className="max-w-7xl mx-auto">
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-8">
         🗂️ Browse All Tasks
       </h2>
@@ -24,7 +25,7 @@ const BrowseTasks = () => {
             className="card bg-white dark:bg-neutral shadow-md rounded-lg p-5"
           >
             <h3 className="text-xl font-semibold mb-2">{task.title}</h3>
-            <p className="mb-1 text-sm text-gray-500">
+            <p className="mb-3 mt-1 text-sm text-gray-500 dark:text-gray-300">
               Category: {task.category}
             </p>
             <p className="mb-1 text-sm">Budget: ${task.budget}</p>
@@ -35,6 +36,7 @@ const BrowseTasks = () => {
             </Link>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );

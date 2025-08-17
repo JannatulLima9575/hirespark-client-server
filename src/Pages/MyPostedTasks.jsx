@@ -41,13 +41,14 @@ const MyPostedTasks = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-6 md:px-10 min-h-screen bg-base-100 text-gray-800 dark:text-white">
+    <section className="px-4 py-6 md:px-10 min-h-screen bg-base-100 dark:bg-gray-900 text-gray-800 dark:text-white">
+      <div className="max-w-7xl mx-auto">
       <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">
         📌 My Posted Tasks
       </h2>
 
-      <div className="overflow-x-auto">
-        <table className="table table-zebra w-full text-xs md:text-sm">
+      <div className="overflow-x-auto dark:bg-black">
+        <table className="table table-zebra w-full text-xs md:text-sm ">
           <thead>
             <tr className="bg-base-200 text-left">
               <th className="p-2">Title</th>
@@ -82,6 +83,7 @@ const MyPostedTasks = () => {
             ))}
           </tbody>
         </table>
+      </div>
       </div>
     </section>
   );
